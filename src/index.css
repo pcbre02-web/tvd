@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-serif: 'Lora', Georgia, serif;
+    --bg-obsidian: #0a0a0c;
+    --bg-parchment-dark: #121014;
+    --blood-dark: #660000;
+    --crimson: #990000;
+    --aged-gold: #c5a059;
+    --bone: #e8e6e3;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    background-color: var(--bg-obsidian);
+    color: var(--bone);
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom Gothic Animations (Compositor-only properties) */
+@keyframes ember-rise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(24px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes mist-drift {
+  0%, 100% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(3%, -1.5%, 0) scale(1.06);
+    opacity: 0.38;
+  }
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes page-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes profile-unveil {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes pulse-flash-gold {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-flash-crimson {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-ember {
+  animation: ember-rise var(--ember-duration, 16s) linear infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+.animate-mist {
+  animation: mist-drift 22s ease-in-out infinite;
+}
+
+.animate-vinyl {
+  animation: vinyl-spin 7s linear infinite;
+}
+
+.animate-page-reveal {
+  animation: page-reveal 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-profile-unveil {
+  animation: profile-unveil 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-flash-gold {
+  animation: pulse-flash-gold 650ms ease-out forwards;
+}
+
+.animate-flash-crimson {
+  animation: pulse-flash-crimson 650ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ember,
+  .animate-mist,
+  .animate-vinyl,
+  .animate-page-reveal,
+  .animate-profile-unveil {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Subtle gothic scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2224;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #660000;
+}
